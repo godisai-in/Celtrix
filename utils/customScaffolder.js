@@ -13,12 +13,20 @@ import { generateSupabase } from "./customGenerators/supabaseGenerator.js";
 import { generateDocker } from "./customGenerators/dockerGenerator.js";
 import { generateWiring } from "./customGenerators/wiringGenerator.js";
 import { generateEnv } from "./customGenerators/envGenerator.js";
+import { checkBun, checkDocker } from "./checkPrerequisites.js";
 
 // Get the directory where this file is located
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function scaffoldCustomProject(projectPath, projectName, config, installDeps) {
+  if (config.database?.provider === "docker") {
+    checkDocker();
+  }
+  if (config.runtime === "bun") {
+    checkBun();
+  }
+
   const context = {
     projectPath,
     projectName,
